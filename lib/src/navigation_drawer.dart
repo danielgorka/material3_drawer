@@ -91,6 +91,7 @@ class NavigationDrawer extends StatefulWidget {
     this.color,
     this.expandedWidth = _defaultDrawerWidth,
     this.collapsedWidth = _defaultRailWidth,
+    this.mouseCursor,
   }) : shortDuration = mainAnimationDuration ~/ 3;
 
   /// The initial state of the drawer.
@@ -171,6 +172,9 @@ class NavigationDrawer extends StatefulWidget {
   ///
   /// Defaults to [_defaultRailWidth].
   final double collapsedWidth;
+
+  /// The mouse cursor to use on items.
+  final MouseCursor? mouseCursor;
 
   @override
   State<NavigationDrawer> createState() => _NavigationDrawerState();
@@ -361,6 +365,7 @@ class _NavigationDrawerState extends State<NavigationDrawer>
           reversedSecondaryAnimation: _reversedSecondaryAnimation,
           borderRadius: widget.itemBorderRadius,
           duration: widget.shortDuration,
+          mouseCursor: widget.mouseCursor,
           showRailLabel: widget.showRailLabel,
           expandedWidth: widget.expandedWidth,
           collapsedWidth: widget.collapsedWidth,
@@ -392,6 +397,7 @@ class _Item extends StatelessWidget {
     required this.showRailLabel,
     required this.expandedWidth,
     required this.collapsedWidth,
+    required this.mouseCursor,
   });
 
   final bool selected;
@@ -404,6 +410,7 @@ class _Item extends StatelessWidget {
   final Animation<double> reversedSecondaryAnimation;
   final BorderRadius borderRadius;
   final Duration duration;
+  final MouseCursor? mouseCursor;
   final bool showRailLabel;
   final double expandedWidth;
   final double collapsedWidth;
@@ -424,6 +431,7 @@ class _Item extends StatelessWidget {
         railLabelVisible: showRailLabel && collapsed,
         onTap: onTap,
         borderRadius: borderRadius,
+        mouseCursor: mouseCursor,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -541,6 +549,7 @@ class _IndicatorInkWell extends InkResponse {
     super.child,
     super.onTap,
     super.borderRadius,
+    super.mouseCursor,
   }) : super(
           containedInkWell: true,
           highlightShape: BoxShape.rectangle,
