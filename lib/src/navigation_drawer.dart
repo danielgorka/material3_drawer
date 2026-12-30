@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double _kCircularIndicatorDiameter = 56;
 const double _kIndicatorHeight = 32;
